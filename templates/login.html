@@ -1,0 +1,36 @@
+<DOCTYPE html>
+<html lang = "pt-BR">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name = "viewport" content = "width=device-width, initial-scale = 1.0">
+        <title>Login</title>
+    </head>
+
+    <body>
+        <h1>Login</h1>
+
+        <form action="{% url 'login' %}" method="post" class="credentials">
+            {% csrf_token %}
+
+            <label for="username-field" class="hidden-tag">Nome de Usuário</label>
+            <input type="text" id="username-field" placeholder="Nome de Usuário" name="username" required>
+            <br>
+
+            <label for="password-field" class="hidden-tag">Senha</label>
+            <input type="password" id="password-field" placeholder="Senha" name="password" required>
+            <br>
+
+        {% if form.errors %}
+        <p>Usuário ou senha inválidos</p>
+        {% endif %}
+
+        <a href="{% url 'password_reset' %}" class="link-forgot-password">Esqueci minha senha</a>
+            <br>
+
+            <button type = "submit">Entrar</button>
+            <br>
+
+            <p>Não Tem Conta? <a href="{% url 'register' %}" class="register-link">Inscrever-se</a></p>
+        </form>
+    </body>
+</html>

@@ -40,7 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'school',
+    'identity',
 ]
 
 MIDDLEWARE = [
@@ -134,6 +134,13 @@ MAILERS = {
     },
 }
 
+#Additional email configuration
+DEFAULT_FROM_EMAIL = 'School <naoresponda@school.com>'
+
 # Login Configuration
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
+
+SITE_ID = 1
+
+PASSWORD_RESET_TIMEOUT = 3600

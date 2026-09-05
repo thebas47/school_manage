@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+    </head>
+<body>
+    <h1>Faça seu cadastro!</h1>
+    <form action="{% url 'register' %}" method="post" class="credentials">
+        {% csrf_token %}
+        <label for="name-field" class="hidden-tag">Nome Completo</label>
+        <input type="text" id="name-field" placeholder="Nome Completo" name="username" required>
+        <br>
+        <label for="email-field" class="hidden-tag">Endereço de Email</label>
+        <input type="email" id="email-field" placeholder="Endereço de email" name="email" required>
+        <br>
+        <label for="password-field" class="hidden-tag">Senha</label>
+        <input type="password" id="password-field" placeholder="Senha" name="password" required>
+        <br>
+        <label for="assure-password-field" class="hidden-tag">Confirme sua senha</label>
+        <input type="password" id="assure-password-field" placeholder="Confirme sua senha" name="assure_password" required>
+        <br>
+        <input type="checkbox" id="terms" class="terms-checkbox" required>
+        <label for="terms">Aceite os <a href="#" class="terms-link">Termos e Condições</a></label>
+        <br>
+        <button type="submit" class="register-button">Cadastrar</button>
+        <br>
+        <p>Já Tem Conta? <a href="{% url 'login' %}" class="login-link">Login</a></p>
+
+    </form>
+</body>
+</html>
